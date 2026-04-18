@@ -2,6 +2,7 @@ export interface ChecklistItem {
   id: string;
   label: string;
   description?: string;
+  optional?: boolean;
 }
 
 export interface ChecklistCategory {
@@ -55,16 +56,19 @@ export const visaRequirements: ChecklistCategory[] = [
         id: 'employment',
         label: 'Surat Keterangan Kerja (Bagi Karyawan)',
         description: 'Surat resmi dari perusahaan yang mencantumkan jabatan, lama bekerja, gaji, dan persetujuan cuti untuk tanggal keberangkatan.',
+        optional: true,
       },
       {
         id: 'business',
         label: 'Izin Usaha / SIUP / NIB (Bagi Wiraswasta)',
         description: 'Fotokopi bukti kepemilikan usaha atau izin usaha yang sah.',
+        optional: true,
       },
       {
         id: 'student',
         label: 'Surat Keterangan Sekolah/Kampus (Bagi Pelajar)',
         description: 'Bagi pelajar/mahasiswa, surat keterangan aktif dari institusi pendidikan.',
+        optional: true,
       },
     ],
   },
@@ -108,11 +112,13 @@ export const visaRequirements: ChecklistCategory[] = [
         id: 'invitation',
         label: 'Surat Undangan dari Perusahaan di Belgia',
         description: 'Surat dari perusahaan tujuan yang menjelaskan: Siapa Anda, tujuan & durasi kunjungan, siapa yang menanggung biaya persinggahan, aktivitas selama di sana.',
+        optional: true,
       },
       {
         id: 'event_ticket',
         label: 'Tiket Event / Pameran (Jika Ada)',
         description: 'Jika tujuan adalah menghadiri pameran, melampirkan tiket registrasi acara terlampir.',
+        optional: true,
       },
     ],
   },
@@ -124,11 +130,13 @@ export const visaRequirements: ChecklistCategory[] = [
         id: 'birth_certificate',
         label: 'Akta Kelahiran',
         description: 'Salinan akta kelahiran anak.',
+        optional: true,
       },
       {
         id: 'parental_consent',
         label: 'Surat Izin Orang Tua',
         description: 'Jika bepergian sendiri atau hanya dengan 1 orang tua, diwajibkan menyertakan surat persetujuan dari orang tua / wali.',
+        optional: true,
       },
     ],
   },

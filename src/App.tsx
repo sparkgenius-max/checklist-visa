@@ -64,9 +64,14 @@ export default function App() {
   };
 
   // Calculate progress
-  const totalItems = visaRequirements.reduce((acc, cat) => acc + cat.items.length, 0);
-  const completedItems = Object.values(checkedItems).filter(Boolean).length;
-  const progressPercentage = Math.round((completedItems / totalItems) * 100) || 0;
+  const requiredItems = visaRequirements.flatMap((cat) =>
+    cat.items.filter((item) => !item.optional)
+  );
+  const totalRequiredItems = requiredItems.length;
+  const completedRequiredItems = requiredItems.filter((item) => checkedItems[item.id]).length;
+  const progressPercentage = totalRequiredItems > 0
+    ? Math.round((completedRequiredItems / totalRequiredItems) * 100)
+    : 100;
 
   return (
     <div className="min-h-screen bg-[#F8F9FA] text-[#2D3436] font-sans">
@@ -123,7 +128,8 @@ export default function App() {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {visaRequirements.map((category) => {
             const isExpanded = expandedCategories[category.id];
-            const categoryCompleted = category.items.every(item => checkedItems[item.id]);
+            const requiredCategoryItems = category.items.filter((item) => !item.optional);
+            const categoryCompleted = requiredCategoryItems.length === 0 || requiredCategoryItems.every((item) => checkedItems[item.id]);
 
             return (
               <div 
@@ -185,6 +191,11 @@ export default function App() {
                           <div className="flex-1">
                             <label className={labelClass}>
                               {item.label}
+                              {item.optional && (
+                                <span className="ml-2 text-[11px] font-semibold uppercase tracking-wide text-[#636E72] align-middle">
+                                  Opsional
+                                </span>
+                              )}
                             </label>
                             {item.description && (
                               <p className={descClass}>
